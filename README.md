@@ -18,3 +18,5 @@ Sezione di prova per verificare la cartella persistente del runner claude-teams-
 followup 1
 
 followup 2
+
+dopo pulisci
