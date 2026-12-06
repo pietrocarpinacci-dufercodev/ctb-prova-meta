@@ -4,7 +4,7 @@
 Nessuno: la modifica riguarda solo `README.md` del meta-repo.
 
 ## Passi
-1. In `README.md` aggiungere in fondo (dopo il blocco `git clone`) la sezione `## Prove automatiche` di due righe, in italiano, che dica che il canale di prova riceve messaggi del programma `ctb-e2e` (testo definitivo dopo la risposta a D1 e D2).
+1. In `README.md` aggiungere in fondo (dopo il blocco `git clone`) la sezione `## Prove automatiche` di due righe, in italiano, che dica che il canale di prova riceve messaggi del programma `ctb-e2e`, scritto sempre con il nome tra apici inversi (testo definitivo dopo la risposta a D1 e D2).
 2. Verificare che il README abbia la sezione di due righe e che `git status` dei submodule `api` e `web` sia pulito.
 3. Nell'execute scrivere `/work/out/meta.md` (nessuna PR per i submodule).
 
