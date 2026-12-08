@@ -15,6 +15,15 @@ public class ApiTests
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 
+    [Fact]
+    public async Task Reverse_returns_reversed_text()
+    {
+        using var http = new HttpClient { BaseAddress = BaseUrl, Timeout = TimeSpan.FromSeconds(5) };
+        var response = await GetWhenReady(http, "/api/reverse/tbfs6mimsam7");
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("7masmim6sfbt", await response.Content.ReadAsStringAsync());
+    }
+
     // L'api non ha healthcheck nel compose: aspetta fino a un minuto che risponda.
     private static async Task<HttpResponseMessage> GetWhenReady(HttpClient http, string path)
     {
