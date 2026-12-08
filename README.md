@@ -10,3 +10,7 @@ Branch base: `develop` in tutti e tre i repo. Le feature richieste dal bot finis
 ```bash
 git clone --recurse-submodules https://github.com/pietrocarpinacci-dufercodev/ctb-prova-meta.git
 ```
+
+## Prova branch di partenza
+
+Sezione aggiunta per verificare la partenza da un branch diverso da `develop` (meta-repo e `api` da `e2e-base`, `web` da `develop`).
