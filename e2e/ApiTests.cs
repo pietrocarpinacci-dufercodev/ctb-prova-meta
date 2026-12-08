@@ -47,6 +47,20 @@ public class ApiTests
         Assert.Equal("alta", read!.Priority);
     }
 
+    [Fact]
+    public async Task Create_with_invalid_priority_is_rejected()
+    {
+        using var http = new HttpClient { BaseAddress = BaseUrl, Timeout = TimeSpan.FromSeconds(5) };
+        (await GetWhenReady(http, "/api/health")).EnsureSuccessStatusCode();
+        var title = Guid.NewGuid().ToString();
+
+        var response = await http.PostAsJsonAsync("/api/todos", new { title, priority = "urgente" });
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+
+        var all = await http.GetFromJsonAsync<List<TodoDto>>("/api/todos");
+        Assert.DoesNotContain(all!, t => t.Title == title);
+    }
+
     private sealed record TodoDto(int Id, string Title, bool Done, string Priority);
 
     private static async Task<TodoDto> Create(HttpClient http, object body)
