@@ -4,7 +4,7 @@
 Nessuno: la modifica riguarda solo il `README.md` del meta-repo.
 
 ## Passi
-1. Aggiungere in fondo a `README.md` la sezione `## Prove automatiche` di due righe, in italiano, che dice che il canale di prova riceve i messaggi del programma ctb-e2e.
+1. Aggiungere in fondo a `README.md` la sezione `## Prove automatiche` di due righe, in italiano, che dice che il canale di prova riceve i messaggi del programma `ctb-e2e` (nome tra apici inversi).
 2. Verificare che `git status` non mostri modifiche ai submodule `api` e `web`.
 
 ## Test e2e
