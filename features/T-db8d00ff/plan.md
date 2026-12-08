@@ -4,7 +4,7 @@
 Nessuno: la modifica riguarda solo `README.md` del meta-repo.
 
 ## Passi
-1. In `README.md`, in fondo al file, aggiungere la sezione `## Prove automatiche` con due righe in italiano (testo definitivo dopo la risposta a D1 e D2).
+1. In `README.md`, in fondo al file, aggiungere la sezione `## Prove automatiche` con due righe in italiano; il nome del programma va scritto tra apici inversi, come `ctb-e2e` (testo definitivo dopo la risposta a D1 e D2).
 2. Controllare che il resto del README sia invariato e che `api` e `web` non siano toccati.
 
 ## Test e2e
