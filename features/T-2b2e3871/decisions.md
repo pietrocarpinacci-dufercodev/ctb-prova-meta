@@ -7,3 +7,4 @@
 | 2026-12-08 | D1 resta aperta (`[approva comunque]`): usato il testo di default della spec, "Sezione di prova per verificare la cartella persistente del bot." | bot (execute) | Spec approvata con la domanda aperta |
 | 2026-12-08 | Modifica fatta senza il subagent `backend-dev` | bot (execute) | Solo documentazione Markdown, nessun lavoro sul codice |
 | 2026-12-08 | Aggiunta alla sezione la riga "followup 1", separata da una riga vuota per restare una riga a sé nel rendering Markdown; la sezione ha ora due righe di testo invece di una sola | thread (followup) | Richiesta esplicita nel thread, che supera il criterio "esattamente una riga di testo" della spec |
+| 2026-12-08 | Aggiunta alla sezione la riga "followup 2", con lo stesso formato di "followup 1" (riga vuota prima) | thread (followup) | Richiesta esplicita nel thread |
