@@ -1,0 +1,35 @@
+# Stack di prova per gli e2e (D81): SOLO dati e password di prova, nessun segreto vero.
+# Si avvia con: docker compose -f compose.yaml --profile e2e up -d --wait
+services:
+  api:
+    image: dufercodevteam/ctb-prova-api:latest
+    build:
+      context: ./api
+    profiles: [e2e]
+    ports:
+      - "8080:8080"
+    environment:
+      # Valore di prova: l'API di oggi tiene i dati in memoria e non usa ancora Postgres.
+      ConnectionStrings__Db: "Host=postgres;Database=prova;Username=postgres;Password=prova-solo-test"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # Nessun healthcheck: l'immagine aspnet non ha curl né wget. L'attesa la fa il test e2e su /api/health.
+
+  postgres:
+    image: postgres:16
+    profiles: [e2e]
+    environment:
+      POSTGRES_PASSWORD: prova-solo-test   # solo prova
+      POSTGRES_DB: prova
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d prova"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit
+    profiles: [e2e]
+    ports:
+      - "8025:8025"
