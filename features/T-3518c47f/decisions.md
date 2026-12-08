@@ -7,3 +7,4 @@
 | 2026-12-08 | D1 lasciata aperta con `[approva comunque]`: si usa il testo proposto nel piano ("Sezione di prova per verificare la cartella persistente del bot.") | bot (execute) | Il piano approvato indica quel testo come predefinito |
 | 2026-12-08 | Execute senza delega a `backend-dev` | bot (execute) | Modifica solo documentale, come previsto dal piano |
 | 2026-12-08 | La sezione "Prova cartella persistente" ha una seconda riga, "followup 1", separata da una riga vuota; il criterio "esattamente una riga di testo" della spec è superato | thread (followup) | Richiesta esplicita nel thread; la riga vuota la fa vedere come riga a sé nel Markdown |
+| 2026-12-08 | La sezione "Prova cartella persistente" ha una terza riga, "followup 2", dopo "followup 1" e separata da una riga vuota | thread (followup) | Richiesta esplicita nel thread; stesso formato del followup 1 |
