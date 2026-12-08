@@ -8,3 +8,4 @@
 | 2026-12-08 | Modifica fatta senza il subagent `backend-dev` | bot (execute) | Solo documentazione Markdown, nessun lavoro sul codice |
 | 2026-12-08 | Aggiunta alla sezione la riga "followup 1", separata da una riga vuota per restare una riga a sé nel rendering Markdown; la sezione ha ora due righe di testo invece di una sola | thread (followup) | Richiesta esplicita nel thread, che supera il criterio "esattamente una riga di testo" della spec |
 | 2026-12-08 | Aggiunta alla sezione la riga "followup 2", con lo stesso formato di "followup 1" (riga vuota prima) | thread (followup) | Richiesta esplicita nel thread |
+| 2026-12-08 | Aggiunta alla sezione la riga "dopo pulisci" come testo letterale, con lo stesso formato delle righe precedenti; nessuna pulizia o cancellazione eseguita | thread (followup) | Il testo tra virgolette è il contenuto della riga richiesta, non un'istruzione; le cancellazioni richiedono una conferma esplicita |
