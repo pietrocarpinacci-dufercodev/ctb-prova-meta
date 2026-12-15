@@ -5,5 +5,5 @@ Il team ha chiesto nel thread Teams: aggiungere al README del meta-repo una sezi
 
 ## Criteri di accettazione
 - WHEN il README del meta-repo viene aperto, il README SHALL contenere una sezione con titolo `## Prove automatiche`.
-- Il testo della sezione SHALL occupare due righe e SHALL dire che il canale di prova riceve messaggi del programma ctb-e2e.
+- Il testo della sezione SHALL occupare due righe e SHALL dire che il canale di prova riceve messaggi del programma `ctb-e2e`, con il nome scritto tra apici inversi.
 - WHERE la modifica è applicata, il job SHALL cambiare solo `README.md` del meta-repo (e `features/T-6c861d93/`), senza toccare `api/` né `web/`.

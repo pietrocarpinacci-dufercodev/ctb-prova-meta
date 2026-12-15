@@ -4,7 +4,7 @@
 Nessuno: la modifica riguarda solo il `README.md` del meta-repo.
 
 ## Passi
-1. In `README.md`, dopo il blocco `git clone`, aggiungere `## Prove automatiche` con due righe: il canale di prova riceve messaggi del programma ctb-e2e (testo esatto da confermare in D1).
+1. In `README.md`, dopo il blocco `git clone`, aggiungere `## Prove automatiche` con due righe: il canale di prova riceve messaggi del programma `ctb-e2e` (nome tra apici inversi, come da richiesta del thread; il riferimento al canale resta da confermare in D1).
 2. Verificare che il diff tocchi solo `README.md` e `features/T-6c861d93/`.
 3. Scrivere `/work/out/meta.md` come descrizione della PR.
 
