@@ -10,3 +10,17 @@ Branch base: `develop` in tutti e tre i repo. Le feature richieste dal bot finis
 ```bash
 git clone --recurse-submodules https://github.com/pietrocarpinacci-dufercodev/ctb-prova-meta.git
 ```
+
+## Prova Docker nel job
+
+Comando eseguito nel job execute di T-7f176c5d:
+
+```bash
+docker run --rm -e N=qbofwzujlj17 alpine:3.20 sh -c 'echo "$N" | rev'
+```
+
+Output:
+
+```text
+71jljuzwfobq
+```
