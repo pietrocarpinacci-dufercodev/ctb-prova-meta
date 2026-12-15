@@ -4,3 +4,5 @@
 | --- | --- | --- | --- |
 | 2026-12-15 | Sezione aggiunta in fondo a `README.md`, titolo di livello `##` | bot (piano) | Coerente con la struttura attuale del README; la richiesta non indica la posizione |
 | 2026-12-15 | Nessun test e2e e nessun submodule coinvolto | bot (piano) | Modifica solo di documentazione nel meta-repo |
+| 2026-12-15 | Testo della riga: quello proposto in D1 ("Sezione di prova per verificare che la cartella di lavoro del bot resti persistente tra i job.") | bot (execute) | Piano approvato con `[approva comunque]`, D1 senza risposta |
+| 2026-12-15 | Modifica fatta senza il subagent `backend-dev` | bot (execute) | Solo documentazione, nessun codice; previsto dal piano |
