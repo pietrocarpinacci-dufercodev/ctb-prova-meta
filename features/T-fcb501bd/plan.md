@@ -1,7 +1,7 @@
 # T-fcb501bd — Piano
 
 ## Submodule coinvolti
-- api: campo `priority` nel record `Todo`, validazione in creazione, endpoint dedicato di modifica, filtro `?priority=` su `GET /api/todos`, ordinamento (D2), test xUnit e README.
+- api: campo `priority` nel record `Todo`, validazione in creazione, endpoint dedicato di modifica, filtro `?priority=` su `GET /api/todos` (ordine per id invariato, D2), test xUnit e README.
 - web: `todos.js` (invio della priorità in `addTodo`, ordinamento in `sortTodos`, costanti dei valori), menu nel form di `index.html`, etichetta colorata in `app.js` e `style.css`, test in `tests/todos.test.js`.
 
 ## Passi
