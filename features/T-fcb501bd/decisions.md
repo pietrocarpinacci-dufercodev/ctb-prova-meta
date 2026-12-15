@@ -12,3 +12,6 @@
 | 2026-12-15 | Il web non offre modifica della priorità né filtro (D6) | thread | Proposta del piano accettata, aderente alla richiesta |
 | 2026-12-15 | Nell'execute tutto il codice (api e web) va delegato a `backend-dev` (D7) | bot (piano) | Scelta più semplice su delega del thread, coerente con il `CLAUDE.md` |
 | 2026-12-15 | Nel web la priorità è mostrata come testo colorato, non solo come colore | bot (piano) | Accessibilità: il colore non deve essere l'unica informazione |
+| 2026-12-15 | Nel web la regola `li.done span` diventa `li.done span:not(.priority)` | bot (execute) | Nei todo fatti l'etichetta di priorità resta colorata e non barrata |
+| 2026-12-15 | Messaggio di validazione della priorità in inglese; quello esistente del titolo resta in italiano | bot (execute) | Regola di lingua del progetto: testi nel codice in inglese; il testo già esistente non si tocca |
+| 2026-12-15 | Il filtro con valore vuoto (`?priority=`) risponde 400 come ogni valore non ammesso | bot (execute) | Comportamento conseguente alla D5, nessun caso speciale |
