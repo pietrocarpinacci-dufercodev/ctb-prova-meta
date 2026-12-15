@@ -5,16 +5,16 @@
 - web: `todos.js` (invio della priorità in `addTodo`, ordinamento in `sortTodos`, costanti dei valori), menu nel form di `index.html`, etichetta colorata in `app.js` e `style.css`, test in `tests/todos.test.js`.
 
 ## Passi
-1. API, modello: aggiungere `Priority` a `Todo` e un `Priority?` facoltativo a `NewTodo`, con i tre valori come stringhe JSON (D3). Proposta: una costante `string[]` dei valori ammessi e la validazione su quella, senza enum con converter (meno codice, JSON già stringa).
-2. API, creazione: `POST /api/todos` accetta `priority`; se assente usa il default (D1); se non ammessa risponde `ValidationProblem` sul campo `priority`, come già fa per `title`.
-3. API, modifica: endpoint dedicato (proposta D4: `PUT /api/todos/{id}/priority` con body `{ "priority": "..." }`), 200 con il todo, 404 se l'id non esiste, 400 se il valore non è ammesso. `TodoStore.SetPriority(id, priority)` con lo stesso schema di `MarkDone`.
-4. API, elenco: `GET /api/todos?priority=...` filtra; 400 su valore non ammesso; ordinamento secondo la D2 in `TodoStore.All()`.
-5. API, test (TDD): creazione con e senza priorità, valore non valido in creazione, modifica ok / 404 / 400, filtro ok / 400, ordine dell'elenco. Aggiornare il test esistente se il record `Todo` lato test cambia forma.
+1. API, modello: aggiungere `string Priority` a `Todo` e un `string? Priority` facoltativo a `NewTodo`. Una costante `string[]` con `bassa`, `media`, `alta` (D3) e la validazione su quella, confronto esatto (D5), senza enum né converter.
+2. API, creazione: `POST /api/todos` accetta `priority`; se assente usa `media` (D1); se non ammessa risponde `ValidationProblem` sul campo `priority`, come già fa per `title`.
+3. API, modifica: `PUT /api/todos/{id}/priority` con body `{ "priority": "..." }` (D4): 200 con il todo, 404 se l'id non esiste, 400 se il valore manca o non è ammesso. `TodoStore.SetPriority(id, priority)` con lo stesso schema di `MarkDone`.
+4. API, elenco: `GET /api/todos?priority=...` filtra; 400 su valore non ammesso (D5); `TodoStore.All()` resta ordinato per id (D2).
+5. API, test (TDD): creazione con e senza priorità, valore non valido in creazione, modifica ok / 404 / 400, filtro ok / 400. Aggiornare il test esistente se il record `Todo` lato test cambia forma.
 6. API, README: tabella degli endpoint con `priority`, filtro e nuovo endpoint.
-7. Web, logica (`todos.js`): costante `PRIORITIES`, `addTodo(title, priority, fetchImpl)` che invia `priority`, `sortTodos` secondo la D2. Nessuna funzione di modifica o filtro lato web (D7).
-8. Web, UI: `<select id="priority">` nel form con i tre valori, preselezionato sul default; in `render` uno `<span class="priority priority-<valore>">` con il testo della priorità; colori in `style.css` (proposta: verde/ambra/rosso con contrasto AA; il testo resta visibile, quindi il colore non è l'unica informazione).
+7. Web, logica (`todos.js`): costante `PRIORITIES`, `addTodo(title, priority, fetchImpl)` che invia `priority`, `sortTodos` con da fare prima delle fatte, poi alta→media→bassa, poi id (D2). Nessuna funzione di modifica o filtro lato web (D6).
+8. Web, UI: `<select id="priority">` nel form con `bassa`, `media`, `alta`, preselezionato su `media` (D1); in `render` uno `<span class="priority priority-<valore>">` con il testo della priorità; colori in `style.css`: verde/ambra/rosso con contrasto AA; il testo resta visibile, quindi il colore non è l'unica informazione.
 9. Web, test: `addTodo` invia la priorità scelta; `sortTodos` rispetta la D2; adattare i test esistenti alla nuova firma di `addTodo`.
-10. Verifica: `dotnet test api` e `npm test --prefix web`. Aggiornare `decisions.md` con le risposte alle domande.
+10. Verifica: `dotnet test api` e `npm test --prefix web`. Tutto il lavoro sul codice (api e web) va delegato a `backend-dev` (D7).
 
 ## Test e2e
 Nessuno: il thread chiede esplicitamente di non aggiungere test e2e e di non avviare lo stack; l'unico e2e esistente (`Health_answers_200`) non tocca i todo.
@@ -36,10 +36,10 @@ Livello: giallo
 - Accoppiamento: cambia il contratto tra `api` e `web` (nuovo campo, nuova firma di `addTodo`); le due PR vanno unite insieme.
 
 ## Domande aperte
-- [ ] D1: Quale priorità di default si assegna quando la creazione non la specifica (proposta: media)? Deve valere anche come preselezione del menu nel web? — fonti: richiesta del thread ("non abbiamo deciso la priorità di default") vs spec (criterio di creazione senza priorità)
-- [ ] D2: Che ordine deve avere l'elenco? Proposta: da fare prima delle fatte (come oggi in `sortTodos`), poi priorità alta→bassa, poi id; l'API ordina allo stesso modo o resta per id? — fonti: richiesta del thread ("non abbiamo deciso l'ordine") vs `TodoStore.All()` (per id) e `web/src/todos.js` `sortTodos` (fatte in fondo, poi id)
-- [ ] D3: I valori JSON di `priority` sono in italiano (`bassa`, `media`, `alta`) come scritto nella richiesta, o in inglese (`low`, `medium`, `high`) con etichette italiane solo nella UI? E le etichette del menu restano in italiano come il resto della pagina? — fonti: richiesta del thread vs regola del bot "codice e testi nel codice in inglese" vs UI esistente in italiano (`index.html`, "Fatto")
-- [ ] D4: Forma dell'endpoint dedicato: va bene `PUT /api/todos/{id}/priority` con body `{ "priority": "..." }`, o si preferisce `POST` per coerenza con `POST /api/todos/{id}/done`? — fonti: richiesta del thread ("endpoint dedicato", forma non indicata) vs `api/README.md` (unico precedente `POST .../done`)
-- [ ] D5: Un valore di `priority` non ammesso nel filtro `GET /api/todos?priority=` deve dare 400 (proposta) o essere ignorato restituendo tutto l'elenco? Il confronto deve essere case-insensitive? — fonti: richiesta del thread (filtro, comportamento d'errore non indicato) vs `Program.cs` (400 con `ValidationProblem` per input non valido)
-- [ ] D6: Il web deve usare anche la modifica della priorità e il filtro, o basta mostrarla e sceglierla in creazione (proposta: solo questo, come da richiesta)? — fonti: richiesta del thread (web: visualizzazione e menu in creazione) vs API (modifica e filtro senza un client web)
-- [ ] D7: L'execute delega a `backend-dev` anche la parte web, visto che non esiste un agente Frontend? — fonti: `CLAUDE.md` del meta-repo ("`backend-dev` per ogni lavoro sul codice") vs `features/T-9dfe1d36/decisions.md` (agente Backend .NET, nessun agente Frontend)
+- [x] D1: Quale priorità di default si assegna quando la creazione non la specifica? Vale anche come preselezione del menu nel web? — risposta: `media`, sia nell'API sia come preselezione del menu (proposta accettata nel thread)
+- [x] D2: Che ordine deve avere l'elenco? — risposta: nel web da fare prima delle fatte, poi priorità alta→bassa, poi id (proposta accettata); l'API resta ordinata per id (scelta più semplice, nessuna proposta)
+- [x] D3: Valori JSON di `priority` in italiano o in inglese? Etichette del menu? — risposta: valori `bassa`, `media`, `alta` come nella richiesta, usati anche come etichette nella UI (scelta più semplice: nessuna mappatura; la pagina è già in italiano). Identificatori e commenti restano in inglese
+- [x] D4: Forma dell'endpoint dedicato? — risposta: `PUT /api/todos/{id}/priority` con body `{ "priority": "..." }` (proposta accettata)
+- [x] D5: Valore non ammesso nel filtro e confronto maiuscole/minuscole? — risposta: 400 con `ValidationProblem` (proposta accettata); confronto esatto, case-sensitive, come in creazione e modifica (scelta più semplice)
+- [x] D6: Il web usa anche modifica e filtro? — risposta: no, solo visualizzazione e menu in creazione (proposta accettata)
+- [x] D7: L'execute delega a `backend-dev` anche la parte web? — risposta: sì, tutto il codice va a `backend-dev` come dice il `CLAUDE.md` (scelta più semplice, nessuna proposta)
